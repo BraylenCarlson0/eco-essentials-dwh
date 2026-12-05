@@ -1,0 +1,13 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.p8
+*.pem
+*.key
+
+node_modules/
+dist/
+.DS_Store
+*.log
+.vercel
