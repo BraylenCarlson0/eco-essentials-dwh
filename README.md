@@ -2,7 +2,11 @@
 
 A data pipeline and warehouse for an eco-friendly cookware company. It combines **online sales** with **marketing email data** to answer one question: **do people who click our emails go on to buy?**
 
-**Built with:** Fivetran · Snowflake · dbt · SQL
+**Built with:** Fivetran · Snowflake · dbt · SQL · React · Vercel
+
+### 📊 [View the live dashboard →](https://eco-essentials-dashboard.vercel.app)
+
+Revenue, orders, the email funnel, organic vs campaign revenue by month, and revenue by promo campaign, all read live from the warehouse.
 
 ---
 
@@ -15,12 +19,14 @@ flowchart LR
     C --> D[Clean data]
     D --> E[Data warehouse]
     E --> F[Business answers]
+    E --> G[Live dashboard]
 ```
 
 1. **Fivetran** copies the sales database and the email data into **Snowflake** every day.
 2. **dbt** cleans the data and organizes it into a warehouse that's easy to query.
 3. **dbt tests** check the data for problems like duplicates and missing values.
 4. A **daily job** runs everything automatically at 3 AM.
+5. A **web dashboard** ([`dashboard/`](dashboard/)) reads the finished tables with a read-only account and charts the results.
 
 ---
 
@@ -65,6 +71,7 @@ models/
 ├── staging/    cleans each raw table
 └── marts/      the warehouse: facts and dimensions
 analyses/       business questions
+dashboard/      live web dashboard (React + Express on Vercel)
 ```
 
 ---
@@ -79,7 +86,6 @@ analyses/       business questions
 
 - Match customers by email instead of name
 - Add alerts if the data stops updating
-- Build a dashboard on top of the warehouse
 
 ---
 
