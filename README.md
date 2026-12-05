@@ -4,6 +4,8 @@ A data pipeline and warehouse for an eco-friendly cookware company. It combines 
 
 **Built with:** Fivetran · Snowflake · dbt · SQL · React · Vercel
 
+Finalized Dashboard: React and Vercel with Data coming from Snowflake
+
 ###  [View the live dashboard →](https://eco-essentials-dashboard.vercel.app)
 
 Revenue, orders, the email funnel, organic vs campaign revenue by month, and revenue by promo campaign, all read live from the warehouse.
@@ -76,11 +78,12 @@ dashboard/      live web dashboard (React + Express on Vercel)
 
 ---
 
+
 ## What I learned
 
-- **Check what the data means before using it.** I confirmed that the price column was already a line total, so multiplying by quantity would have doubled revenue.
-- **A successful run doesn't mean correct data.** I checked row counts and totals by hand before trusting the results.
-- **Small details matter.** Reserved words like `ORDER` and case-sensitive column names caused real errors that I had to debug.
+- **How to apply Kimball dimensional modeling.** I started with a bus matrix, declared the grain of each fact table, and built conformed dimensions (customer and date) so sales and email data could be analyzed together.
+- **How a modern data pipeline fits together.** Fivetran loads the raw data, Snowflake stores it, dbt transforms and tests it, and a scheduled job keeps it running every day without me touching it.
+- **How to use AI tools while staying in charge.** I wrote the requirements and my own SQL answer key, reviewed the AI's plan before it built, and checked the dashboard against my queries and what I expect to see. Used AI to help create a visualization that updates within the pipeline and would be useful for stakeholders.
 
 ## Next steps
 
