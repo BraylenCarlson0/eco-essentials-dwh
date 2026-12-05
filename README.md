@@ -4,7 +4,7 @@ A data pipeline and warehouse for an eco-friendly cookware company. It combines 
 
 **Built with:** Fivetran · Snowflake · dbt · SQL · React · Vercel
 
-### 📊 [View the live dashboard →](https://eco-essentials-dashboard.vercel.app)
+###  [View the live dashboard →](https://eco-essentials-dashboard.vercel.app)
 
 Revenue, orders, the email funnel, organic vs campaign revenue by month, and revenue by promo campaign, all read live from the warehouse.
 
