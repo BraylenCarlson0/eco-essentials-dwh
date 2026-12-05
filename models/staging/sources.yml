@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: transactional
+    database: ECOESSENTIALS_DWH
+    schema: ECOESSENTIALS_TRANSACTIONAL_DB
+    tables:
+      - name: customer
+      - name: order
+        quoting:
+          identifier: true
+        identifier: ORDER
+      - name: product
+      - name: order_line
+      - name: promotional_campaign
+
+  - name: email
+    database: ECOESSENTIALS_DWH
+    schema: ECOESSENTIALS_EMAIL
+    tables:
+      - name: marketing_emails
