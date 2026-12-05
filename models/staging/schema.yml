@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_customer
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: stg_product
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+  - name: stg_promotional_campaign
+    columns:
+      - name: promo_campaign_id
+        data_tests: [unique, not_null]
+
+  - name: stg_order
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+
+  - name: stg_order_line
+    columns:
+      - name: order_line_id
+        data_tests: [unique, not_null]
+
+  - name: stg_marketing_emails
+    columns:
+      - name: email_event_id
+        data_tests: [unique, not_null]
